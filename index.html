@@ -1,0 +1,146 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+        content="Interactive trapped rainwater calculator">
+  <title>Water Tank Visualizer</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="water.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+  <main class="container">
+
+    <header class="page-header">
+      <span class="eyebrow">ALGORITHM VISUALIZER</span>
+      <h1>Water Tank Visualizer</h1>
+      <p>
+        Calculate and visualize the water trapped
+        between blocks of different heights.
+      </p>
+    </header>
+
+    <section class="panel">
+      <h2>Configure your blocks</h2>
+
+      <form id="water-form">
+        <label for="heights">Block heights</label>
+
+        <input
+          id="heights"
+          type="text"
+          value="0,4,0,0,0,6,0,6,4,0"
+          aria-describedby="input-help error"
+          autocomplete="off"
+          required
+        >
+
+        <p id="input-help" class="muted">
+          Enter non-negative integers separated by commas.
+        </p>
+
+        <div id="error" class="error"
+             role="alert" hidden></div>
+
+        <div class="actions">
+          <button type="submit" class="primary">
+            Calculate Water
+          </button>
+
+          <button type="button" id="reset"
+                  class="secondary">
+            Reset Example
+          </button>
+
+          <button type="button" id="random"
+                  class="secondary">
+            Random Blocks
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <section class="stats" aria-live="polite">
+      <article class="stat">
+        <span>Total trapped water</span>
+        <strong id="total-water">0</strong>
+        <small>Units</small>
+      </article>
+
+      <article class="stat">
+        <span>Total blocks</span>
+        <strong id="block-count">0</strong>
+        <small>Columns</small>
+      </article>
+
+      <article class="stat">
+        <span>Maximum height</span>
+        <strong id="max-height">0</strong>
+        <small>Units</small>
+      </article>
+    </section>
+
+    <section class="panel">
+      <h2>Water tank visualization</h2>
+
+      <div class="legend">
+        <span>
+          <i class="block-color"></i> Blocks
+        </span>
+        <span>
+          <i class="water-color"></i> Trapped water
+        </span>
+      </div>
+
+      <div class="chart-wrapper">
+        <svg id="tank-chart"
+             role="img"
+             aria-label="Water tank visualization">
+        </svg>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Trapped water only</h2>
+
+      <div class="chart-wrapper">
+        <svg id="water-chart"
+             role="img"
+             aria-label="Trapped water per column">
+        </svg>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>How it works</h2>
+
+      <p>
+        Water above each block is determined by the
+        smaller of the highest boundaries on its
+        left and right, minus the block height.
+      </p>
+
+      <div class="formula">
+        Water = max(0, min(leftMax, rightMax) - height)
+      </div>
+
+      <p class="muted">
+        Algorithm: Two-pointer technique |
+        Time: O(n) | Space: O(n) for visualization
+      </p>
+    </section>
+
+    <footer>
+      EverQuint Interview Assignment |
+      Water Tank Problem
+    </footer>
+
+  </main>
+
+</body>
+</html>
